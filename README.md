@@ -12,4 +12,4 @@ Predicts a student's final math grade (G3, out of 20) using scikit-learn.
 ## Run
 pip install -r requirements.txt
 python student_performance.py
-python -m uvicorn api:app --reload
+python -m uvicorn main:app --reload
