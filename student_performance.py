@@ -1,5 +1,5 @@
 # Student Performance Prediction (Regression)
-# student-mat.csv ko is file ke saath wale folder mein rakhein.
+Keep student-mat.csv in the same folder as this file.
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer, make_column_selector
@@ -12,17 +12,17 @@ from sklearn.model_selection import GridSearchCV, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-# Step 1: Data load karein (is file mein separator ";" hai)
+`# Step 1: Load the data (the separator in this file is ";")`
 df = pd.read_csv("student-mat.csv", sep=";")
 
-# Step 2: Data dekhein
+# Step 2: show data
 print(df.shape)
 print(df.head())
 print(df.isna().sum().sum(), "missing values")
 print(df["G3"].describe())
 
-# Step 3: Features (X) aur target (y)
-# G1, G2 hata diye taake prediction course ke shuru mein ho sake
+# Step 3: Features (X) and target (y)
+# G1 and G2 were removed so that predictions can be made at the beginning of the course.
 X = df.drop(columns=["G1", "G2", "G3"])
 y = df["G3"]
 
@@ -62,7 +62,7 @@ print("Best:", search.best_params_)
 print("CV RMSE:", -search.best_score_)
 
 
-# Step 8: Test set par evaluation, baseline ke saath
+# Step 8:`# Evaluation on the test set, along with the baseline comparison.`
 def report(name, model):
     pred = model.predict(X_test)
     print(f"{name}: MAE={mean_absolute_error(y_test, pred):.2f} "
@@ -73,7 +73,7 @@ def report(name, model):
 report("Baseline", DummyRegressor().fit(X_train, y_train))
 report("Best model", search.best_estimator_)
 
-# Step 9: Model save aur reload
+# Step 9: Model save and reload
 import joblib
 joblib.dump(search.best_estimator_, "student_model.joblib")
 loaded = joblib.load("student_model.joblib")
